@@ -33,3 +33,7 @@ Migrations in `supabase/migrations` create the shared data model and row-level p
 Use the existing Vercel project `researchcommonsafrica`. CLI deployments work; Vercel Git integration has not been connected, so a GitHub push alone does not deploy.
 
 Post meetings: viewers propose a time and confirm their availability when sending. Only the post author can accept. Pending requests are private to both parties and separate from upcoming meetings. Acceptance atomically creates one booked session; conflicting schedules, duplicate acceptance and third-party approval are rejected. Requests can be declined or withdrawn. Cancelling a post meeting never reopens it as public availability.
+
+Member experience updates: canonical research-field dropdowns in profiles/posts and community filters; undergraduate career stage; up to 12 calendar-selected post availability windows with explicit IANA time zones; site-wide contact footer; private email opt-in preferences (delivery disabled until a sender domain and provider are configured). Google Maps shows all opted-in cities, grouping members per pin, using a website/API-restricted browser key from NEXT_PUBLIC_GOOGLE_MAPS_API_KEY.
+
+Future backlog: recurring mentorship availability, with recurrence end dates, timezone/DST handling, and per-occurrence cancellation.

@@ -1,3 +1,4 @@
+import type { Availability } from "@/lib/availability";
 import MeetingRequestForm from "@/components/meeting-request-form";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -68,6 +69,32 @@ export default async function Detail({
             <strong>Availability / next steps:</strong> {p.availability}
           </p>
         )}
+        {!!p.availability_slots?.length && (
+          <section>
+            <h2>Available times</h2>
+            <p className="hint">
+              Times below are shown in the author's stated time zone.
+            </p>
+            <ul>
+              {(p.availability_slots as Availability[]).map((slot, i) => (
+                <li key={i}>
+                  {new Date(slot.start).toLocaleString("en-GB", {
+                    timeZone: slot.zone,
+                    dateStyle: "medium",
+                    timeStyle: "short",
+                  })}{" "}
+                  –{" "}
+                  {new Date(slot.end).toLocaleString("en-GB", {
+                    timeZone: slot.zone,
+                    dateStyle: "medium",
+                    timeStyle: "short",
+                  })}{" "}
+                  ({slot.zone})
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         {user.id === p.author_id && (
           <>
             <div className="actions">
@@ -113,7 +140,10 @@ export default async function Detail({
               </Link>
             </p>
           ) : (
-            <MeetingRequestForm post={id} />
+            <MeetingRequestForm
+              post={id}
+              availability={p.availability_slots || []}
+            />
           )}
         </section>
       )}

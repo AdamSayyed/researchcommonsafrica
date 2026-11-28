@@ -12,7 +12,22 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <footer className="site-footer">
+          <strong>Research Commons Africa</strong>
+          <p>
+            Contact &amp; feedback:{" "}
+            <a href="mailto:maryjoasisfoundation@gmail.com">
+              maryjoasisfoundation@gmail.com
+            </a>
+          </p>
+          <p>
+            <a href="/privacy">Privacy policy</a> ·{" "}
+            <a href="/terms">Terms of use</a>
+          </p>
+        </footer>
+      </body>
     </html>
   );
 }

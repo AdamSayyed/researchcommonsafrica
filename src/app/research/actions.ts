@@ -1,11 +1,21 @@
 "use server";
+import { parseAvailability, type Availability } from "@/lib/availability";
 import { community, text, uuid } from "@/lib/community";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 export async function savePost(form: FormData) {
   const { client, user } = await community();
   const id = text(form, "id", 50);
+  let slots: Availability[];
+  try {
+    slots = parseAvailability(
+      JSON.parse(String(form.get("availability_slots") || "[]")),
+    );
+  } catch {
+    redirect("/research?error=invalid");
+  }
   const payload = {
+    availability_slots: slots,
     title: text(form, "title", 160),
     body: text(form, "body", 10000),
     field: text(form, "field", 120),

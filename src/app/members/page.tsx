@@ -1,3 +1,4 @@
+import ResearchField from "@/components/research-field";
 import Link from "next/link";
 import { community } from "@/lib/community";
 import CommunityNav from "@/components/community-nav";
@@ -7,6 +8,7 @@ export default async function Members({
 }: {
   searchParams: Promise<{
     q?: string;
+    field?: string;
     mentor?: string;
     collaborator?: string;
     page?: string;
@@ -37,6 +39,7 @@ export default async function Members({
         q +
         "%",
     );
+  if (s.field) query = query.ilike("field", s.field.slice(0, 120).replace(/[%_]/g, ""));
   if (s.mentor === "1") query = query.eq("open_to_mentorship", true);
   if (s.collaborator === "1") query = query.eq("open_to_collaboration", true);
   const {
@@ -49,6 +52,7 @@ export default async function Members({
     "/members?" +
     new URLSearchParams({
       q: s.q || "",
+      field: s.field || "",
       mentor: s.mentor || "",
       collaborator: s.collaborator || "",
       page: String(p),
@@ -77,6 +81,7 @@ export default async function Members({
         <Link href="/map">Explore the map →</Link>
       </section>
       <form className="filters">
+        <ResearchField initial={s.field || ""} filter />
         <input
           name="q"
           aria-label="Search members"

@@ -1,3 +1,6 @@
+import PostAvailability from "./post-availability";
+import type { Availability } from "@/lib/availability";
+import ResearchField from "./research-field";
 import { savePost } from "@/app/research/actions";
 import Submit from "./submit";
 type Post = {
@@ -7,6 +10,7 @@ type Post = {
   field?: string;
   kind?: string;
   availability?: string;
+  availability_slots?: Availability[];
 };
 export default function PostForm({ post = {} }: { post?: Post }) {
   return (
@@ -21,16 +25,7 @@ export default function PostForm({ post = {} }: { post?: Post }) {
             <option>Mentorship</option>
           </select>
         </label>
-        <label>
-          Research field
-          <input
-            name="field"
-            required
-            maxLength={120}
-            defaultValue={post.field}
-            placeholder="e.g. Public health"
-          />
-        </label>
+        <ResearchField initial={post.field || ""} />
       </div>
       <label>
         Title
@@ -56,7 +51,7 @@ export default function PostForm({ post = {} }: { post?: Post }) {
         />
       </label>
       <label>
-        Availability or next steps (optional)
+        Additional availability notes (optional)
         <input
           name="availability"
           maxLength={500}
@@ -64,6 +59,7 @@ export default function PostForm({ post = {} }: { post?: Post }) {
           placeholder="e.g. Tuesdays 14:00–16:00 EAT"
         />
       </label>
+      <PostAvailability initial={post.availability_slots || []} />
       <p className="hint">
         Visible to verified members. Share only research you have permission to
         disclose.

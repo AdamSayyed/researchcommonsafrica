@@ -12,16 +12,6 @@ export default function SlotForm() {
   return (
     <form action={createSlot}>
       <label>
-        Session topic
-        <input
-          name="topic"
-          required
-          minLength={3}
-          maxLength={160}
-          placeholder="Research design, data analysis, career advice…"
-        />
-      </label>
-      <label>
         Start time ({zone})
         <input
           type="datetime-local"

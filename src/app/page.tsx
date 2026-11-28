@@ -73,19 +73,6 @@ export default function Home() {
           Create your member profile
         </Link>
       </section>
-      <footer>
-        <strong>Research Commons Africa</strong>
-        <p>
-          Contact & feedback:{" "}
-          <a href="mailto:maryjoasisfoundation@gmail.com">
-            maryjoasisfoundation@gmail.com
-          </a>
-        </p>
-        <p>
-          <Link href="/privacy">Privacy policy</Link> ·{" "}
-          <Link href="/terms">Terms of use</Link>
-        </p>
-      </footer>
     </main>
   );
 }

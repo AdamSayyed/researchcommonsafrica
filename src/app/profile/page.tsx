@@ -1,3 +1,4 @@
+import ResearchField from "@/components/research-field";
 import { requireMember } from "@/lib/member";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
@@ -8,6 +9,7 @@ import { cities } from "@/lib/locations";
 import { interests } from "@/lib/interests";
 import Suggestions from "@/components/suggestions";
 const careers = [
+  "Undergraduate student",
   "Master’s student",
   "PhD student",
   "Professor",
@@ -111,15 +113,7 @@ export default async function Profile({
               defaultValue={p?.affiliation}
             />
           </label>
-          <label>
-            Research field
-            <input
-              name="field"
-              required
-              maxLength={120}
-              defaultValue={p?.field}
-            />
-          </label>
+          <ResearchField initial={p?.field || ""} />
         </div>
         <Suggestions
           name="city"

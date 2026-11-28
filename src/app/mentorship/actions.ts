@@ -6,7 +6,7 @@ export async function createSlot(form: FormData) {
   const { client, user, profile } = await community();
   const start = new Date(text(form, "starts_at", 50)),
     minutes = Number(form.get("minutes")),
-    topic = text(form, "topic", 160),
+    topic = "Research conversation",
     meeting_url = text(form, "meeting_url", 500);
   if (
     !profile.open_to_mentorship ||

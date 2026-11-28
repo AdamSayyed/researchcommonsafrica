@@ -1,3 +1,4 @@
+import EmailPreferences from "@/components/email-preferences";
 import Link from "next/link";
 import { community } from "@/lib/community";
 import CommunityNav from "@/components/community-nav";
@@ -37,6 +38,7 @@ export default async function Notifications() {
         </form>
       </section>
       <p>Updates on your research conversations and mentorship sessions.</p>
+      <EmailPreferences />
       {items?.map((n) => (
         <article className={"card " + (!n.is_read ? "unread" : "")} key={n.id}>
           <Link href={n.href}>
